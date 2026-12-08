@@ -74,9 +74,6 @@
             complement ? `Complemento: ${complement}` : "",
             `Bairro: ${value("neighborhood")}`,
             `Cidade/UF: ${value("city")}/${value("state").toUpperCase()}`,
-            "Forma de pagamento (responda com o número):",
-            "1. Pix",
-            "2. Crédito/Débito",
             "Pode confirmar a disponibilidade e o valor da entrega?"
         ].filter(Boolean).join("\n");
 
