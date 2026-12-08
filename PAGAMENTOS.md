@@ -9,7 +9,7 @@ O repositório público e a publicação do site já foram criados:
 - Loja: `https://diogosilvacostadias2010-cmyk.github.io/fila-store/`
 - API: `https://fila-store-api.vercel.app`
 
-O fluxo do GitHub Pages publica automaticamente a cada atualização da branch `main`. A variável `FILA_PAYMENT_API_BASE_URL` já aponta para a API e as origens públicas já estão configuradas na Vercel.
+O fluxo do GitHub Pages e a API da Vercel estão conectados ao repositório e publicam automaticamente a cada atualização da branch `main`. A variável `FILA_PAYMENT_API_BASE_URL` já aponta para a API e as origens públicas já estão configuradas na Vercel.
 
 O token de produção foi salvo como `MERCADO_PAGO_ACCESS_TOKEN` nas variáveis privadas da Vercel e a API foi redeployada. Não copie esse token para o código ou para o repositório.
 
