@@ -16,3 +16,9 @@ O token de produção foi salvo como `MERCADO_PAGO_ACCESS_TOKEN` nas variáveis 
 O endpoint público e as origens foram verificados; nenhum checkout no Mercado Pago nem cobrança real foi criado durante a validação. Antes de aceitar pedidos, confirme a criação de uma preferência e o redirecionamento ao Mercado Pago. Um token `TEST-` abre o ambiente de testes, não o de produção.
 
 A taxa de entrega é fixa em R$ 12,00. A busca de endereço usa o CEP informado. Somente os produtos com preço confirmado no servidor podem ser pagos; os que aparecem como “Sob consulta” ficam bloqueados até receberem preço. Os pedidos e pagamentos devem ser acompanhados na conta do Mercado Pago; não há painel de pedidos, controle de estoque ou automação de envio neste site.
+
+## Diagnóstico de recusa do Mercado Pago
+
+Se o checkout for recusado, confira a mensagem apresentada pela loja. Uma recusa de credencial HTTP 401/403 indica que `MERCADO_PAGO_ACCESS_TOKEN` deve ser conferido na Vercel: use o Access Token de produção da conta vendedora e faça um novo deploy após alterar a variável. Outros erros mostram o código e a causa devolvidos pelo Mercado Pago; os logs da função na Vercel também registram esses detalhes sem gravar o token.
+
+Nunca compartilhe nem coloque o Access Token no código ou no repositório.

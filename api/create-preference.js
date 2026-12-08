@@ -258,8 +258,40 @@ module.exports = async function handler(req, res) {
     }
 
     if (!mercadoPagoResponse.ok) {
-        console.error("A criação do checkout no Mercado Pago falhou:", mercadoPagoResponse.status);
-        return respond(res, 502, { error: "O Mercado Pago não conseguiu iniciar o pagamento. Verifique a configuração da conta." });
+        const causes = Array.isArray(mercadoPagoResult.cause)
+            ? mercadoPagoResult.cause
+                .filter(isRecord)
+                .map((cause) => ({
+                    code: typeof cause.code === "string" || typeof cause.code === "number" ? String(cause.code) : "",
+                    description: typeof cause.description === "string" ? cause.description.slice(0, 200) : ""
+                }))
+                .filter((cause) => cause.code || cause.description)
+            : [];
+        const providerError = typeof mercadoPagoResult.error === "string" ? mercadoPagoResult.error.slice(0, 100) : "";
+        const providerMessage = typeof mercadoPagoResult.message === "string" ? mercadoPagoResult.message.slice(0, 200) : "";
+
+        console.error("A criação do checkout no Mercado Pago falhou:", JSON.stringify({
+            status: mercadoPagoResponse.status,
+            error: providerError,
+            message: providerMessage,
+            causes
+        }));
+
+        if (mercadoPagoResponse.status === 401 || mercadoPagoResponse.status === 403) {
+            return respond(res, 502, {
+                error: "O Mercado Pago recusou a credencial. Confira na Vercel se MERCADO_PAGO_ACCESS_TOKEN é o Access Token de produção da conta vendedora e faça um novo deploy."
+            });
+        }
+
+        const causeDetails = causes
+            .map((cause) => [cause.code, cause.description].filter(Boolean).join(": "))
+            .join("; ");
+        const detail = causeDetails || providerMessage || providerError;
+        return respond(res, 502, {
+            error: detail
+                ? `O Mercado Pago recusou o checkout (HTTP ${mercadoPagoResponse.status}): ${detail}`
+                : `O Mercado Pago recusou o checkout (HTTP ${mercadoPagoResponse.status}). Consulte os logs da função na Vercel.`
+        });
     }
 
     const useSandbox = accessToken.startsWith("TEST-");
