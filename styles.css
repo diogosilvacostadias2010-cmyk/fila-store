@@ -546,6 +546,207 @@ nav a:hover,
     background: var(--vermelho);
 }
 
+/* FORMULÁRIO DO PEDIDO */
+
+.order-dialog {
+    width: min(660px, calc(100vw - 32px));
+    max-width: none;
+    max-height: min(850px, calc(100vh - 32px));
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    background: transparent;
+    color: var(--preto);
+}
+
+.order-dialog::backdrop {
+    background: rgba(23, 22, 19, 0.68);
+    backdrop-filter: blur(3px);
+}
+
+.order-panel {
+    max-height: min(850px, calc(100vh - 32px));
+    overflow-y: auto;
+    background: var(--offwhite);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+}
+
+.order-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 28px;
+    border-bottom: 1px solid var(--borda);
+}
+
+.order-eyebrow {
+    color: var(--vermelho);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.order-header h2 {
+    margin-top: 5px;
+    font-size: 22px;
+    line-height: 1.2;
+}
+
+.order-close {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--borda);
+    background: transparent;
+    color: var(--preto);
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.order-product {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr);
+    align-items: center;
+    gap: 18px;
+    padding: 18px 28px;
+    background: #f1ece3;
+}
+
+.order-product-image {
+    width: 100px;
+    height: 112px;
+    object-fit: cover;
+    background: var(--areia);
+}
+
+.order-product-details > span {
+    color: var(--cinza);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.order-product-name {
+    margin: 6px 0;
+    font-size: 16px;
+}
+
+.order-product-price {
+    color: var(--marrom);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.order-form {
+    padding: 22px 28px 28px;
+}
+
+.order-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.order-fields label {
+    display: grid;
+    min-width: 0;
+    gap: 5px;
+    color: var(--preto);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.order-fields input {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 8px 10px;
+    border: 1px solid var(--borda);
+    background: var(--branco);
+    color: var(--preto);
+    font: inherit;
+    font-size: 12px;
+}
+
+.order-fields input:focus {
+    outline: 2px solid var(--vermelho);
+    outline-offset: 1px;
+}
+
+.order-field-full {
+    grid-column: 1 / -1;
+}
+
+.order-privacy {
+    margin: 16px 0;
+    color: var(--cinza);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.order-status {
+    margin: 0 0 10px;
+    color: var(--vermelho);
+    font-size: 11px;
+}
+
+.order-submit {
+    width: 100%;
+    min-height: 48px;
+    border: 0;
+    background: var(--vermelho);
+    color: var(--branco);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+.order-submit:hover {
+    background: var(--preto);
+}
+
+@media (max-width: 600px) {
+    .order-dialog {
+        width: 100vw;
+        max-height: 100dvh;
+        height: 100dvh;
+        margin: 0;
+    }
+
+    .order-panel {
+        height: 100%;
+        max-height: 100dvh;
+    }
+
+    .order-header {
+        padding: 18px 20px;
+    }
+
+    .order-product {
+        grid-template-columns: 82px minmax(0, 1fr);
+        gap: 14px;
+        padding: 16px 20px;
+    }
+
+    .order-product-image {
+        width: 82px;
+        height: 92px;
+    }
+
+    .order-form {
+        padding: 18px 20px 24px;
+    }
+
+    .order-fields {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .order-field-full {
+        grid-column: 1;
+    }
+}
+
 /* CHAMADA FINAL */
 
 .chamada {
