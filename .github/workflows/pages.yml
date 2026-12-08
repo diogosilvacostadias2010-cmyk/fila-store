@@ -30,7 +30,7 @@ jobs:
       - name: Prepare static site
         run: |
           mkdir -p public
-          cp index.html styles.css whatsapp-orders.js public/
+          cp index.html styles.css whatsapp-orders.js sitemap.xml public/
           cp -R assets public/assets
 
       - name: Upload Pages artifact
