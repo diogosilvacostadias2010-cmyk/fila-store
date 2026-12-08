@@ -8,7 +8,7 @@
 
     <title>FILA STORE | Moda e Estilo</title>
 
-    <link rel="stylesheet" href="styles.css?v=20261207-checkout">
+    <link rel="stylesheet" href="styles.css?v=20261208-whatsapp">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +18,7 @@
 <body>
 
     <div class="topbar">
-        FRETE GRÁTIS EM COMPRAS ACIMA DE R$ 299,90
+        PEDIDOS E ATENDIMENTO PELO WHATSAPP
     </div>
 
     <header>
@@ -33,9 +33,7 @@
 
         <div class="header-actions">
             <a href="#produtos">LOJA</a>
-            <button class="cart-toggle" type="button" aria-label="Abrir carrinho de compras">
-                CARRINHO <span id="cart-count" aria-live="polite">0</span>
-            </button>
+            <a href="https://wa.me/5521968403362" target="_blank" rel="noopener noreferrer">WHATSAPP</a>
         </div>
     </header>
 
@@ -68,8 +66,8 @@
 
             <div>
                 <span>↗</span>
-                <h3>COMPRA ONLINE</h3>
-                <p>Compre sem sair de casa</p>
+                <h3>ATENDIMENTO PELO WHATSAPP</h3>
+                <p>Consulte disponibilidade e entrega</p>
             </div>
 
             <div>
@@ -490,7 +488,7 @@
             <div>
                 <h3>ATENDIMENTO</h3>
                 <a href="mailto:SEU_EMAIL_AQUI">E-mail</a>
-                <a href="https://wa.me/SEU_NUMERO_COM_DDI" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                <a href="https://wa.me/5521968403362" target="_blank" rel="noopener noreferrer">WhatsApp</a>
             </div>
 
             <div>
@@ -508,91 +506,6 @@
 
     </footer>
 
-    <dialog class="cart-dialog" aria-labelledby="cart-title">
-        <div class="cart-panel">
-            <div class="cart-header">
-                <div>
-                    <span class="cart-eyebrow">SUA SELEÇÃO</span>
-                    <h2 id="cart-title">Meu carrinho</h2>
-                </div>
-                <button class="cart-close" type="button" aria-label="Fechar carrinho">×</button>
-            </div>
-
-            <p class="cart-status" role="status" aria-live="polite"></p>
-            <div class="cart-items"></div>
-
-            <div class="cart-footer">
-                <div class="cart-price-row">
-                    <span>Subtotal</span>
-                    <strong class="cart-subtotal-value">R$ 0,00</strong>
-                </div>
-                <div class="cart-price-row">
-                    <span>Entrega</span>
-                    <strong class="cart-shipping-value">R$ 12,00</strong>
-                </div>
-                <div class="cart-price-row cart-grand-total-row">
-                    <span>Total</span>
-                    <strong class="cart-grand-total">R$ 0,00</strong>
-                </div>
-                <p class="cart-notice">Taxa fixa de entrega: R$ 12,00. O Mercado Pago apresenta os meios disponíveis na conta, como Pix e cartões.</p>
-                <p class="checkout-blocked" role="status" aria-live="polite" hidden>Para pagar, todos os produtos do carrinho precisam ter preço definido.</p>
-
-                <form class="checkout-form" id="checkout-form" hidden>
-                    <h3>Endereço para entrega</h3>
-                    <div class="checkout-fields">
-                        <label class="checkout-field-full">
-                            Nome completo
-                            <input name="fullName" type="text" autocomplete="name" maxlength="120" required>
-                        </label>
-                        <label>
-                            E-mail
-                            <input name="email" type="email" autocomplete="email" maxlength="254" required>
-                        </label>
-                        <label>
-                            Telefone com DDD
-                            <input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="(11) 99999-9999" required>
-                        </label>
-                        <label>
-                            CEP
-                            <input name="postalCode" type="text" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{5}-?[0-9]{3}" maxlength="9" placeholder="00000-000" required>
-                        </label>
-                        <span class="cep-status" role="status" aria-live="polite"></span>
-                        <label class="checkout-field-full">
-                            Rua
-                            <input name="street" type="text" autocomplete="address-line1" maxlength="120" required>
-                        </label>
-                        <label>
-                            Número
-                            <input name="number" type="text" inputmode="text" maxlength="20" required>
-                        </label>
-                        <label>
-                            Complemento (opcional)
-                            <input name="complement" type="text" autocomplete="address-line2" maxlength="100">
-                        </label>
-                        <label>
-                            Bairro
-                            <input name="neighborhood" type="text" autocomplete="address-level3" maxlength="100" required>
-                        </label>
-                        <label>
-                            Cidade
-                            <input name="city" type="text" autocomplete="address-level2" maxlength="100" required>
-                        </label>
-                        <label>
-                            Estado (UF)
-                            <input name="state" type="text" autocomplete="address-level1" pattern="[A-Za-z]{2}" maxlength="2" placeholder="SP" required>
-                        </label>
-                    </div>
-                    <p class="checkout-secure-note">Você será direcionado ao checkout seguro do Mercado Pago para escolher Pix, crédito, débito ou outras opções disponíveis. Seu endereço e contato serão enviados para processar o pedido; os dados do cartão são informados somente no Mercado Pago.</p>
-                    <button class="checkout-submit" type="submit">CONTINUAR PARA PAGAMENTO</button>
-                    <p class="checkout-form-status" role="status" aria-live="polite"></p>
-                </form>
-
-                <button class="cart-continue" type="button">CONTINUAR COMPRANDO</button>
-            </div>
-        </div>
-    </dialog>
-
-    <script src="payment-config.js?v=2" defer></script>
-    <script src="cart.js?v=2" defer></script>
+    <script src="whatsapp-orders.js?v=1" defer></script>
 </body>
 </html>
