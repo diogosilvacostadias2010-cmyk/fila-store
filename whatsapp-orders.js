@@ -15,6 +15,9 @@
             "Olá! Tenho interesse neste produto da FILA Store:",
             `Produto: ${name.textContent.trim()}`,
             `Preço informado: ${price.textContent.trim()}`,
+            "Forma de pagamento (responda com o número):",
+            "1. Pix",
+            "2. Crédito/Débito",
             "Pode confirmar a disponibilidade e o valor da entrega?"
         ].join("\n");
 
